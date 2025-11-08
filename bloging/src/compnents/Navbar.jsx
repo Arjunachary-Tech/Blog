@@ -6,12 +6,14 @@ const Navbar = () => {
 
   return (
     <nav className="w-full bg-sky-500 text-white py-3 px-6 flex justify-between items-center shadow-md fixed top-0 left-0 z-50">
-      <h1 className="text-2xl font-bold tracking-wide">MyBlog</h1>
+      <Link to="/" className="text-2xl font-bold tracking-wide hover:text-white">
+        MyBlog
+      </Link>
 
       <div className="space-x-6">
         <Link
           to="/login"
-          className={`hover:underline ${
+          className={`hover:text-sky-100 transition-colors ${
             location.pathname === "/login" ? "font-semibold underline" : ""
           }`}
         >
@@ -19,7 +21,7 @@ const Navbar = () => {
         </Link>
         <Link
           to="/register"
-          className={`hover:underline ${
+          className={`hover:text-sky-100 transition-colors ${
             location.pathname === "/register" ? "font-semibold underline" : ""
           }`}
         >
