@@ -154,12 +154,25 @@ const Login = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    const result = await dispatch(loginUser({ email: email.trim(), password }));
-    if (loginUser.fulfilled.match(result)) {
-      toast.success("Login Successful!");
-      navigate("/navbar");
-    } else {
-      toast.error(result.payload?.message || "Invalid credentials.");
+    try {
+      if (!emailValid) {
+        toast.error("Please enter a valid email address");
+        return;
+      }
+      if (!password) {
+        toast.error("Password is required");
+        return;
+      }
+      
+      const result = await dispatch(loginUser({ email: email.trim(), password }));
+      if (result.meta.requestStatus === 'fulfilled') {
+        toast.success("Login Successful!");
+        navigate("/navbar");  // Navigate to navbar after successful login
+      } else {
+        toast.error(result.payload?.message || "Invalid credentials. Please try again.");
+      }
+    } catch (error) {
+      toast.error("An error occurred. Please try again.");
     }
   };
 
